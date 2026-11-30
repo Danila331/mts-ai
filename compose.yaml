@@ -21,7 +21,7 @@ name: energytool
 
 services:
   db:
-    image: postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     restart: unless-stopped
     environment:
       POSTGRES_USER: energytool
@@ -51,7 +51,7 @@ services:
   # сервер, а не схема в db: LiteLLM сам ведёт свою схему (Prisma), и
   # пускать её в базу с заявками незачем.
   llm-db:
-    image: postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     restart: unless-stopped
     environment:
       POSTGRES_USER: litellm
